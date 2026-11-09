@@ -12,3 +12,8 @@ site/
 /supabase/.temp/
 /.codex/context-usage.jsonl
 /.codex/context-packages.json
+/.codex/performance.sqlite*
+/.codex/ai-performance-enabled.json
+/.codex/context-history/
+/.codex/backups/
+/.codex/performance-backup-*.error

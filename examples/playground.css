@@ -289,7 +289,8 @@ html,body,#root{height:100%;min-height:0}body{height:100dvh;overflow:hidden;marg
 .shell-header[data-navigation-hidden=true] .shell-view-group{opacity:1}
 .documentation>nav{width:44px;gap:2px}
 .documentation>article>section{scroll-margin-top:0}
-.documentation .docs-toc-back{flex-shrink:0}
+.documentation .docs-toc-back{position:sticky;top:0;z-index:1;background:hsl(var(--background));flex-shrink:0}
+.docs-toc-back-icon{width:14px;height:14px}
 .documentation .docs-toc-section{display:grid;align-items:center;min-height:max(24px,1lh)}
 .documentation .docs-toc-section:hover{text-decoration:none}
 .docs-toc-marker{width:8px;height:max(24px,1lh);color:hsl(var(--muted-foreground)/.55);background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
@@ -301,7 +302,7 @@ html,body,#root{height:100%;min-height:0}body{height:100dvh;overflow:hidden;marg
 @media(min-width:1536px){
  .documentation>nav{width:max-content;max-width:none}
  .documentation .docs-toc-section{grid-template-columns:26px max-content;gap:16px}
- .docs-toc-label{display:block;white-space:nowrap}
+ .docs-toc-label,.docs-toc-back-label{display:block;white-space:nowrap}
  .docs-toc-tooltip{display:none}
 }
 /* The compact TOC stays in a single scrollable row below the header. */
@@ -314,7 +315,8 @@ html,body,#root{height:100%;min-height:0}body{height:100dvh;overflow:hidden;marg
  .docs-toc-label{grid-area:1/1}
  .docs-toc-marker,.docs-toc-tooltip,.docs-toc-back-tooltip{display:none}
  .docs-toc-label,.docs-toc-back-label{display:block}
- .documentation .docs-toc-back{width:auto;padding-inline:8px;white-space:nowrap}
+ .documentation .docs-toc-back{display:flex;gap:4px;inset-inline-start:0}
+ .docs-toc-back::after{display:none}
  .documentation>article{width:100%;max-width:var(--site-content-width);margin-inline:auto}
 }
 /* Bounded workspaces share the header's width and gutter. */

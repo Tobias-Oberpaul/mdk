@@ -5,6 +5,7 @@ Keep shared page layout consistent across Home, Documentation, Examples (both pr
 Use `page-spacing.css` for shared spacing and `page-header.jsx` for shared page headings.
 Use `--site-workspace-width` for the header and workspace bounds. Reading content has its own width token.
 Keep page content in `docs/*.mdx` and public paths in `routes.js`. Resolve interactive assets from the site root so nested routes and GitHub Pages subpaths work.
+In the AI integration guide, keep Back as the first TOC link and visible while the compact rail scrolls.
 
 Use Motion Development Kit as the product name in page titles and the desktop home link. Use MDK for the visible home link below 768px and keep its full accessible name.
 
@@ -14,3 +15,5 @@ Raise an example provider iframe above the shell header and provider switch for 
 # Website motion source
 
 All website animations must use the MDK controllers and shared tokens, including navigation, settings, and decorative transitions. Do not introduce independent CSS or JavaScript animation recipes. Preserve reversal, overshoot settings, and reduced-motion behavior.
+
+Share icon examples between providers. Their property tracks use MDK's internal transition controller and shared content timing. Keep the button geometry stable when disclosure details enter and exit.

@@ -100,3 +100,10 @@ html body{background:var(--gallery-background)!important;color:var(--gallery-for
 html[data-viewport-overlay],
 html[data-viewport-overlay] body,
 html[data-viewport-overlay] .mini-grid{background-color:transparent!important}
+
+.icon-morph-stroke{transform-origin:50% 50%}
+.icon-example-stack{display:grid;justify-items:center;gap:8px;text-align:center}
+.icon-example-stack p{max-width:24ch;margin:0;font-size:12px}
+.icon-example-stack [role=status]{min-height:1lh}
+.icon-example-details{min-block-size:2lh}
+.icon-example-glyph{display:inline-flex}

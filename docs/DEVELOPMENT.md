@@ -26,7 +26,7 @@ The build renders the MDX files in `examples/docs/` to HTML at `/`, `/examples/`
 
 GitHub Pages is deployed by `.github/workflows/pages.yml` on every push to
 `main`. Set **Settings → Pages → Source → GitHub Actions** in the repository.
-Website: https://toberpaul.github.io/animations/
+Website: https://tobias-oberpaul.github.io/mdk/
 
 - **Examples:** switch between DB React and shadcn/ui, light/dark mode, reduced
   motion, duration, progression gap and overshoot; scrub real animation frames.
@@ -53,4 +53,4 @@ The read-only MDK MCP server shares the guide, built API declarations, tokens an
 
 ## Local Codex analytics
 
-Run `npm run analytics` and open the printed address. It reads token counts and available five-hour account snapshots from local Codex history for recorded work-package turns. The optional project hook adds local request telemetry and can be trusted under **Settings → Hooks** or with `/hooks`. The [Context Starter](context-starter/README.md) describes the data format.
+Run `npm run analytics` with Node.js 22.13 or newer and open the printed address. MDK uses AIP for project-local ticket and usage data. Enable Codex collection for your clone with `npm exec -- aip init --codex` and approve the hooks under **Settings → Hooks** or with `/hooks`. Import available measurements from older Codex chats with `npm exec -- aip import-history`. See the [AIP documentation](https://tobias-oberpaul.github.io/aip/docs/) for ticket recording and local recovery.

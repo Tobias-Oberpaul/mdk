@@ -5,7 +5,8 @@
 - Regressionstests → `tests/`
 - Website und Repo-Entwicklung → `docs/DEVELOPMENT.md`
 - MDX-Seiten und öffentliche Routen → `examples/docs/`, `examples/routes.js`
-- Performance und Analytics → `context-starter/`, Start mit `npm run analytics`
+- Gemeinsame Icon-Beispiele für beide Provider → `examples/icon-examples.jsx`
+- Performance und Analytics → AIP, Start mit `npm run analytics` (Node.js 22.13+), lokale Erfassung über `.codex/hooks.json`; bisheriger Projektstarter unter `context-starter/`
 - MDK-MCP → `ai/` für Tools und stdio, `supabase/functions/mcp/` für HTTP, Setup in `docs/AI_INTEGRATION.md`
 - MDK-Integrationsskill für Anwendungsprojekte → `skills/mdk-integration/SKILL.md`, Installation in `docs/AI_INTEGRATION.md`
 - MDK-Release → `.agents/skills/mdk-release/SKILL.md` für npm, Doku, Website und MCP

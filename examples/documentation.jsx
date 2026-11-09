@@ -55,8 +55,9 @@ export function Documentation({ai=false,linkTo}){
    const toc=scroller.querySelector('nav');
    const header=document.querySelector('.shell-header');
    const compact=matchMedia('(max-width:1279.98px)');
-   const links=[...toc.querySelectorAll('.docs-toc-section')];
+   const links=[...toc.querySelectorAll('a.docs-toc-section[href^="#"]')];
    const targets=links.map(link=>scroller.querySelector(link.hash));
+   const back=toc.querySelector('.docs-toc-back');
    let markers=[];
    let frame=0;
    function update(){
@@ -87,8 +88,11 @@ export function Documentation({ai=false,linkTo}){
      const link=links[current.index].getBoundingClientRect();
      const gutter=compact.matches?parseFloat(getComputedStyle(toc).paddingLeft):0;
      const left=rail.left+toc.clientLeft+gutter,topEdge=rail.top+toc.clientTop;
-     toc.scrollLeft+=Math.min(0,link.left-left)+Math.max(0,link.right-left-toc.clientWidth+2*gutter);
-     toc.scrollTop+=Math.min(0,link.top-topEdge)+Math.max(0,link.bottom-topEdge-toc.clientHeight);
+     const backBounds=back?.getBoundingClientRect();
+     const visibleLeft=compact.matches?Math.max(left,backBounds?.right??left):left;
+     const visibleTopEdge=compact.matches?topEdge:Math.max(topEdge,backBounds?.bottom??topEdge);
+     toc.scrollLeft+=Math.min(0,link.left-visibleLeft)+Math.max(0,link.right-left-toc.clientWidth+2*gutter);
+     toc.scrollTop+=Math.min(0,link.top-visibleTopEdge)+Math.max(0,link.bottom-topEdge-toc.clientHeight);
    }
    function schedule(){if(!frame)frame=requestAnimationFrame(update);}
    function configureMarkers(){
@@ -109,7 +113,7 @@ export function Documentation({ai=false,linkTo}){
  <nav aria-label="Documentation sections">
    <TooltipProvider>
      {ai&&<Tooltip>
-       <TooltipTrigger asChild><Button asChild variant="ghost" size="icon"><a className="docs-toc-back" {...linkTo('docs')} aria-label="Back to documentation"><ArrowLeft aria-hidden="true"/><span className="docs-toc-back-label">Documentation</span></a></Button></TooltipTrigger>
+       <TooltipTrigger asChild><a className="docs-toc-section docs-toc-back" {...linkTo('docs')} aria-label="Back to documentation"><ArrowLeft className="docs-toc-back-icon" aria-hidden="true"/><span className="docs-toc-back-label">Back</span></a></TooltipTrigger>
        <TooltipContent side="right" className="docs-toc-back-tooltip">Back to documentation</TooltipContent>
      </Tooltip>}
      {sections.map(title=>{

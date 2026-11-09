@@ -5,9 +5,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/context-usage.cjs\"",
-            "async": true,
-            "timeout": 5
+            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/ai-performance.cjs\" codex-usage",
+            "timeout": 5,
+            "async": true
           }
         ]
       }
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/context-package-check.cjs\"",
+            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/ai-performance.cjs\" codex-check",
             "timeout": 5
           }
         ]
@@ -28,8 +28,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/context-package-check.cjs\"",
+            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/ai-performance.cjs\" codex-check",
             "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/ai-performance.cjs\" codex-history",
+            "timeout": 15
           }
         ]
       }
@@ -39,7 +48,27 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/context-package-check.cjs\"",
+            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/ai-performance.cjs\" codex-check",
+            "timeout": 3
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/ai-performance.cjs\" codex-history",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.codex/hooks/ai-performance.cjs\" codex-history",
             "timeout": 3
           }
         ]
