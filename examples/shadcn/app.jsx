@@ -1,9 +1,9 @@
 import React,{useEffect,useLayoutEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Check} from 'lucide-react';
-import {Button as BaseButton} from './components/ui/button';
-import {Card} from './components/ui/card';
-import {Input} from './components/ui/input';
+import {Button as BaseButton} from '@tobiasoberpaul/design-system/ui/button';
+import {Card} from '@tobiasoberpaul/design-system/ui/card';
+import {Input} from '@tobiasoberpaul/design-system/ui/input';
 import {Dialog,DialogTrigger,DialogContent,DialogHeader,DialogTitle,DialogDescription,DialogFooter,DialogClose} from './components/ui/dialog';
 import {Sheet,SheetTrigger,SheetContent,SheetHeader,SheetTitle,SheetDescription,SheetFooter,SheetClose} from './components/ui/sheet';
 import {DropdownMenu,DropdownMenuTrigger,DropdownMenuContent,DropdownMenuItem} from './components/ui/dropdown-menu';

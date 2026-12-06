@@ -47,6 +47,12 @@ files.
 
 Generated builds, dependencies and local visual-check output are ignored by Git.
 
+## Shared design system
+
+Website primitives, semantic light/dark palettes, page spacing and common reader/header rules come from the pinned `@tobiasoberpaul/design-system` package. The package source is maintained in [the design-system repository](https://github.com/Tobias-Oberpaul/design-system). Update the dependency and lockfile, rebuild, and check Home, Documentation, both example providers and the code playground at desktop and mobile widths. MDK core has no design-system dependency: this is a development dependency for the website and examples only.
+
+Motion-specific dialog, sheet, menu and toast adapters remain in `examples/shadcn/components/ui/`; their MDK integration is product behavior. Plain shared primitives import package subpaths such as `@tobiasoberpaul/design-system/ui/button`. The site builder inlines shared shell CSS and copies shared spacing into the published tree so deployed pages never depend on node_modules paths.
+
 ## AI coding clients
 
 The read-only MDK MCP server shares the guide, built API declarations, tokens and integration examples with compatible AI clients. The public server runs on Supabase over Streamable HTTP. For local development, run `npm run build` and use the stdio adapter. See [AI integration setup and deployment](AI_INTEGRATION.md). Portable integration rules are in `ai/INSTRUCTIONS.md`.

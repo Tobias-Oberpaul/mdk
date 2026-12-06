@@ -3,7 +3,9 @@ import mdx from '@mdx-js/esbuild';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import postcss from 'postcss';
 import tailwindcss from 'tailwindcss';
-import { resolve } from 'node:path';
+import { resolve,dirname } from 'node:path';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
 
 await mkdir('examples/shadcn/build', { recursive: true });
 await build({
@@ -13,7 +15,7 @@ await build({
   alias: { '@': resolve('examples/shadcn') }, plugins: [mdx()], logLevel: 'warning',
 });
 const css = await postcss([tailwindcss('./examples/shadcn/tailwind.config.cjs')]).process(
-  await readFile('examples/shadcn/styles.css', 'utf8'), { from: 'examples/shadcn/styles.css' },
+  (await readFile('examples/shadcn/styles.css', 'utf8')).replace('@import "@tobiasoberpaul/design-system/styles/tokens.css";', await readFile(require.resolve('@tobiasoberpaul/design-system/styles/tokens.css'),'utf8')), { from: 'examples/shadcn/styles.css' },
 );
 await writeFile('examples/shadcn/build/styles.css', css.css);
 console.log('shadcn/ui integration built: /examples/shadcn/');

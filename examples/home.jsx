@@ -1,13 +1,13 @@
 import HomeCopy from './docs/home.mdx';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createGrowTransition,createExtractTransition,createMorphTransition,createSlideTransition,createContentTransition,createMotion} from '../dist/index.js';
-import {Button} from './shadcn/components/ui/button';
-import {Card} from './shadcn/components/ui/card';
-import {Select,SelectTrigger,SelectValue,SelectContent,SelectItem} from './shadcn/components/ui/select';
+import {Button} from '@tobiasoberpaul/design-system/ui/button';
+import {Card} from '@tobiasoberpaul/design-system/ui/card';
+import {Select,SelectTrigger,SelectValue,SelectContent,SelectItem} from '@tobiasoberpaul/design-system/ui/select';
 import {Play,Pause,Repeat,Sparkles} from 'lucide-react';
-import {Tooltip,TooltipTrigger,TooltipContent,TooltipProvider} from './shadcn/components/ui/tooltip';
+import {Tooltip,TooltipTrigger,TooltipContent,TooltipProvider} from '@tobiasoberpaul/design-system/ui/tooltip';
 function DemoHint({text,children}){return <TooltipProvider delayDuration={350}><Tooltip><TooltipTrigger asChild>{children}</TooltipTrigger><TooltipContent>{text}</TooltipContent></Tooltip></TooltipProvider>;}
-import {Label} from './shadcn/components/ui/label';
+import {Label} from '@tobiasoberpaul/design-system/ui/label';
 const patterns={grow:['Grow',createGrowTransition],extract:['Extract',createExtractTransition],morph:['Morph',createMorphTransition],slide:['Slide',createSlideTransition],fade:['Fade',createContentTransition]};
 const names=Object.keys(patterns);
 const positions={center:['Center','center center'],above:['Above','center bottom'],below:['Below','center top'],left:['Left','right center'],right:['Right','left center']};

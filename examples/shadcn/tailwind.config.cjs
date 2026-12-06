@@ -1,6 +1,6 @@
 module.exports = {
   darkMode: ['class'],
-  content: ['./examples/shadcn/**/*.{tsx,ts,jsx,html}', './examples/playground.jsx', './examples/docs/**/*.mdx', './scripts/render-docs.jsx'],
+  content: [require('node:path').join(require('node:path').dirname(require.resolve('@tobiasoberpaul/design-system/package.json')), 'src/**/*.{jsx,tsx}').replace(/\\/g,'/'),'./examples/shadcn/**/*.{tsx,ts,jsx,html}', './examples/playground.jsx', './examples/docs/**/*.mdx', './scripts/render-docs.jsx'],
   theme: {
     container: { center: true, padding: '1.5rem', screens: { '2xl': '1280px' } },
     extend: {

@@ -16,7 +16,7 @@
     "./motion-classes.css": "./dist/styles/motion-classes.css"
   },
   "scripts": {
-    "build": "node scripts/clean-dist.mjs && tsc && node scripts/copy-css.mjs",
+    "build": "node scripts/clean-dist.mjs && node node_modules/typescript/bin/tsc && node scripts/copy-css.mjs",
     "build:examples": "node scripts/build-db-react.mjs && node scripts/build-shadcn.mjs",
     "build:shadcn": "node scripts/build-shadcn.mjs",
     "analytics": "aip serve",
@@ -53,7 +53,8 @@
     "react-dom": "19.2.0",
     "tailwind-merge": "2.6.0",
     "tailwindcss": "3.4.17",
-    "typescript": "5.7.3"
+    "typescript": "5.7.3",
+    "@tobiasoberpaul/design-system": "git+https://github.com/Tobias-Oberpaul/design-system.git#6beb3930211c4f541d78e393d4c7cf0de8797d91"
   },
   "description": "Framework-independent, reversible UI motion with CSS tokens and the Web Animations API.",
   "main": "./dist/index.js",

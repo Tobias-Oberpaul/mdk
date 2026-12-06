@@ -1,10 +1,10 @@
-import {Card} from './shadcn/components/ui/card';
+import {Card} from '@tobiasoberpaul/design-system/ui/card';
 import LibraryGuide from './docs/guide.mdx';
 import AiGuide from './docs/ai.mdx';
 import React,{useLayoutEffect,useRef,useState} from 'react';
 import {createGrowTransition} from '../dist/index.js';
-import {Button} from './shadcn/components/ui/button';
-import {Tooltip,TooltipContent,TooltipProvider,TooltipTrigger} from './shadcn/components/ui/tooltip';
+import {Button} from '@tobiasoberpaul/design-system/ui/button';
+import {Tooltip,TooltipContent,TooltipProvider,TooltipTrigger} from '@tobiasoberpaul/design-system/ui/tooltip';
 import {ArrowLeft} from 'lucide-react';
 
 const documentationSections=['Getting started','Behaviors','HTML attributes','Interaction triggers','Content and timing','Design tokens','Lifecycle and accessibility','AI integration'];

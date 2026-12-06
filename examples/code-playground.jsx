@@ -1,11 +1,11 @@
 import {motionBehaviors,createGrowTransition} from '../dist/index.js';
 import {createRoot} from 'react-dom/client';
 import {createPortal} from 'react-dom';
-import {Select,SelectTrigger,SelectValue,SelectContent,SelectItem} from './shadcn/components/ui/select';
-import {Tooltip,TooltipTrigger,TooltipContent,TooltipProvider} from './shadcn/components/ui/tooltip';
+import {Select,SelectTrigger,SelectValue,SelectContent,SelectItem} from '@tobiasoberpaul/design-system/ui/select';
+import {Tooltip,TooltipTrigger,TooltipContent,TooltipProvider} from '@tobiasoberpaul/design-system/ui/tooltip';
 import {motionSettingsTokens} from './motion-settings.js';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {Button} from './shadcn/components/ui/button';
+import {Button} from '@tobiasoberpaul/design-system/ui/button';
 import {Minus,Plus} from 'lucide-react';
 
 const html=`<button id="trigger" aria-controls="target" aria-expanded="false">Open preview</button>

@@ -4,15 +4,15 @@ import {playgroundDefaults as defaults,motionSettingsTokens} from './motion-sett
 import {CodePlayground} from './code-playground.jsx';
 import {Documentation} from './documentation.jsx';
 import {Home} from './home.jsx';
-import {Button} from './shadcn/components/ui/button';
+import {Button} from '@tobiasoberpaul/design-system/ui/button';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Card,CardHeader,CardTitle,CardContent} from './shadcn/components/ui/card';
-import {Label} from './shadcn/components/ui/label';
-import {Select,SelectTrigger,SelectValue,SelectContent,SelectItem} from './shadcn/components/ui/select';
-import {Slider} from './shadcn/components/ui/slider';
-import {Switch} from './shadcn/components/ui/switch';
-import {Tooltip,TooltipTrigger,TooltipContent,TooltipProvider} from './shadcn/components/ui/tooltip';
+import {Card,CardHeader,CardTitle,CardContent} from '@tobiasoberpaul/design-system/ui/card';
+import {Label} from '@tobiasoberpaul/design-system/ui/label';
+import {Select,SelectTrigger,SelectValue,SelectContent,SelectItem} from '@tobiasoberpaul/design-system/ui/select';
+import {Slider} from '@tobiasoberpaul/design-system/ui/slider';
+import {Switch} from '@tobiasoberpaul/design-system/ui/switch';
+import {Tooltip,TooltipTrigger,TooltipContent,TooltipProvider} from '@tobiasoberpaul/design-system/ui/tooltip';
 import {pagePath,pageTitle,productName,productShortName,readRoute} from './routes.js';
 function HeaderHint({text,children}){return <TooltipProvider delayDuration={350}><Tooltip><TooltipTrigger asChild>{children}</TooltipTrigger><TooltipContent>{text}</TooltipContent></Tooltip></TooltipProvider>;}
 import {createPlaygroundController} from './playground.js';

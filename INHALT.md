@@ -1,6 +1,7 @@
 # Projektkarte
 
 - Gemeinsame Website und Navigation → `examples/playground.jsx`, Layoutregeln in `examples/AGENTS.md`
+- Shared website design system → pinned npm dependency `@tobiasoberpaul/design-system`; integration and ownership in `docs/DEVELOPMENT.md#shared-design-system`.
 - Motion-Controller und Tokens → `src/transitions/`, `src/core/` und `src/styles/motion.css`
 - Regressionstests → `tests/`
 - Website und Repo-Entwicklung → `docs/DEVELOPMENT.md`
