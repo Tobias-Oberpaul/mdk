@@ -52,7 +52,7 @@
     "tailwind-merge": "2.6.0",
     "tailwindcss": "3.4.17",
     "typescript": "5.7.3",
-    "@tobiasoberpaul/design-system": "git+https://github.com/Tobias-Oberpaul/design-system.git#22044954fce6cdfb0f62cc20815a810315f78bbd"
+    "@tobiasoberpaul/design-system": "git+https://github.com/Tobias-Oberpaul/design-system.git#c58ead788bfd1035dfda29227420b698af18b046"
   },
   "description": "Framework-independent, reversible UI motion with CSS tokens and the Web Animations API.",
   "main": "./dist/index.js",

@@ -70,3 +70,5 @@ The DB provider build omits font-face declarations whose optional licensed files
 The code-preview helper applies shared ds-button, ds-card and ds-preview-surface classes at its integration boundary. Its local CSS owns placement and sizing only; the editable example remains focused on motion markup.
 
 Agent workflow support is limited to project knowledge and handoffs. The former measurement hooks, dependency, dashboard and starter integrations have been removed; existing local measurements are retained.
+
+The shared header now owns color-theme switching and storage. The site initializes config.theme from the DS preferredTheme resolver and keeps providers synchronized through the header callback. The shadcn build emits the shared head initializer as theme-init.js; public and local entry pages load it before styles.

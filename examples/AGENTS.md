@@ -23,3 +23,5 @@ Use ProductHeader for the website header. Shared header typography, dimensions, 
 Use the shared DocumentationToc for documentation navigation. Keep section content and MDK routing local, but do not copy marker animation, tracking or rail styles. The shared data-ds-reader layout handles header/rail space and responsive reading bounds.
 
 website-content.css forwards canonical DS typography, prose, code panels, gallery chrome and control groups. Load it after local layout CSS in shell and provider frames. MDX uses the DS CodeBlock; the HTML code preview imports shared tokens and control recipes. Preserve provider-specific demonstrations, but keep their surrounding chrome shared.
+
+ProductHeader owns the shared theme switch. Initialize the site configuration from preferredTheme and pass its theme/onThemeChange props so provider frames and the code preview follow the saved or system theme. Keep theme-init.js before styles in the document head.

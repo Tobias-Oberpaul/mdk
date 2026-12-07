@@ -26,6 +26,7 @@ export function renderPage(view, provider) {
   return '<!doctype html>' + renderToStaticMarkup(
     <html lang="en" className="dark">
       <head>
+        <script src={base + 'examples/shadcn/build/theme-init.js'}/>
         <meta charSet="utf-8"/>
         <meta name="viewport" content="width=device-width,initial-scale=1"/>
         <meta name="color-scheme" content="dark light"/>

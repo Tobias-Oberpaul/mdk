@@ -1,4 +1,5 @@
 import { build } from 'esbuild';
+import {themeInitializationScript} from '@tobiasoberpaul/design-system/theme';
 import mdx from '@mdx-js/esbuild';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import postcss from 'postcss';
@@ -8,6 +9,7 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 
 await mkdir('examples/shadcn/build', { recursive: true });
+await writeFile('examples/shadcn/build/theme-init.js',themeInitializationScript);
 await build({
   entryPoints: { app:'examples/shadcn/app.jsx', playground:'examples/playground.jsx' }, outdir: 'examples/shadcn/build',
   bundle: true, format: 'esm', jsx: 'automatic', target: 'es2020',
