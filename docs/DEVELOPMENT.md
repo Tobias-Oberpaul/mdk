@@ -71,7 +71,7 @@ The code-preview helper applies shared ds-button, ds-card and ds-preview-surface
 
 Agent workflow support is limited to project knowledge and handoffs. The former measurement hooks, dependency, dashboard and starter integrations have been removed; existing local measurements are retained.
 
-The shared header now owns color-theme switching and storage. The site initializes config.theme from the DS preferredTheme resolver and keeps providers synchronized through the header callback. The shadcn build emits the shared head initializer as theme-init.js; public and local entry pages load it before styles.
+The shared header owns color-theme switching and storage. Without a saved choice, the site defaults to dark regardless of the OS color scheme. The site initializes config.theme from the DS preferredTheme resolver and keeps providers synchronized through the header callback. The shadcn build emits the shared head initializer as theme-init.js; public and local entry pages load it before styles.
 
 The shared header now owns reduced-motion preference and persistence. Its effective value drives config.reduced, provider settings and the code preview. Existing MDK example controllers remain specialized; page entries use the shared useMdkReveal adapter. Header and footer repository promotions are removed from the website family.
 
