@@ -19,3 +19,5 @@ All website animations must use the MDK controllers and shared tokens, including
 Share icon examples between providers. Their property tracks use MDK's internal transition controller and shared content timing. Keep the button geometry stable when disclosure details enter and exit.
 
 Use ProductHeader for the website header. Shared header typography, dimensions, line widths and colors belong only to the DS header stylesheet. Keep local CSS limited to product content and motion integrations. Check cross-consumer parity after changing shared header integration.
+
+Use the shared DocumentationToc for documentation navigation. Keep section content and MDK routing local, but do not copy marker animation, tracking or rail styles. The shared data-ds-reader layout handles header/rail space and responsive reading bounds.

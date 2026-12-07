@@ -35,7 +35,7 @@ export function renderPage(view, provider) {
         <link rel="stylesheet" href={base + 'examples/shadcn/build/styles.css'}/>
         <link rel="stylesheet" href={base + 'dist/styles/motion.css'}/>
         <link rel="stylesheet" href={base + 'examples/playground.css'}/>
-        <link rel="stylesheet" href={base + 'examples/page-spacing.css'}/><link rel="stylesheet" href={base + 'examples/product-header.css'}/>
+        <link rel="stylesheet" href={base + 'examples/page-spacing.css'}/><link rel="stylesheet" href={base + 'examples/product-header.css'}/><link rel="stylesheet" href={base + 'examples/documentation-toc.css'}/>
         <script type="module" src={base + 'examples/shadcn/build/playground.js'}/>
       </head>
       <body>

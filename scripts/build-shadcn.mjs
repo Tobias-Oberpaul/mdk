@@ -12,7 +12,7 @@ await build({
   entryPoints: { app:'examples/shadcn/app.jsx', playground:'examples/playground.jsx' }, outdir: 'examples/shadcn/build',
   bundle: true, format: 'esm', jsx: 'automatic', target: 'es2020',
   define: { 'process.env.NODE_ENV': '"production"' },
-  alias: { '@': resolve('examples/shadcn') }, plugins: [mdx()], logLevel: 'warning',
+  alias: { '@': resolve('examples/shadcn'), '@tobiasoberpaul/mdk': resolve('dist/index.js') }, plugins: [mdx()], logLevel: 'warning',
 });
 const tokens=await readFile(require.resolve('@tobiasoberpaul/design-system/styles/tokens.css'),'utf8');
 const components=(await readFile(require.resolve('@tobiasoberpaul/design-system/styles/components.css'),'utf8')).replace('@import "./tokens.css";',tokens);
