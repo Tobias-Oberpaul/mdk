@@ -14,8 +14,10 @@ await build({
   define: { 'process.env.NODE_ENV': '"production"' },
   alias: { '@': resolve('examples/shadcn') }, plugins: [mdx()], logLevel: 'warning',
 });
+const tokens=await readFile(require.resolve('@tobiasoberpaul/design-system/styles/tokens.css'),'utf8');
+const components=(await readFile(require.resolve('@tobiasoberpaul/design-system/styles/components.css'),'utf8')).replace('@import "./tokens.css";',tokens);
 const css = await postcss([tailwindcss('./examples/shadcn/tailwind.config.cjs')]).process(
-  (await readFile('examples/shadcn/styles.css', 'utf8')).replace('@import "@tobiasoberpaul/design-system/styles/tokens.css";', await readFile(require.resolve('@tobiasoberpaul/design-system/styles/tokens.css'),'utf8')), { from: 'examples/shadcn/styles.css' },
+  (await readFile('examples/shadcn/styles.css', 'utf8')).replace('@import "@tobiasoberpaul/design-system/styles/components.css";', components), { from: 'examples/shadcn/styles.css' },
 );
 await writeFile('examples/shadcn/build/styles.css', css.css);
 console.log('shadcn/ui integration built: /examples/shadcn/');

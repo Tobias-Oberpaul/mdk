@@ -20,8 +20,8 @@ await mkdir('site/examples',{recursive:true});
 await cp('dist','site/dist',{recursive:true});
 await cp('docs','site/docs',{recursive:true});
 await writeFile('site/examples/playground.css',(await readFile('examples/playground.css','utf8')).replace('@import "../node_modules/@tobiasoberpaul/design-system/styles/motion-site.css";',await readFile(require.resolve('@tobiasoberpaul/design-system/styles/motion-site.css'),'utf8')));
-for(const file of ['page-spacing.css','code-preview.css','code-preview.js','motion-settings.js','provider.css'])
-  await cp(['page-spacing.css','playground.css'].includes(file)?require.resolve('@tobiasoberpaul/design-system/styles/'+(file==='playground.css'?'motion-site.css':file)):`examples/${file}`,`site/examples/${file}`);
+for(const file of ['page-spacing.css','product-header.css','code-preview.css','code-preview.js','motion-settings.js','provider.css'])
+  await cp(['page-spacing.css','product-header.css','playground.css'].includes(file)?require.resolve('@tobiasoberpaul/design-system/styles/'+(file==='playground.css'?'motion-site.css':file)):`examples/${file}`,`site/examples/${file}`);
 for(const [view,provider] of [...Object.keys(pages).map(view=>[view]),['examples','db']]){
   const directory=join('site',pagePath(view,provider));
   await mkdir(directory,{recursive:true});

@@ -17,3 +17,5 @@ Raise an example provider iframe above the shell header and provider switch for 
 All website animations must use the MDK controllers and shared tokens, including navigation, settings, and decorative transitions. Do not introduce independent CSS or JavaScript animation recipes. Preserve reversal, overshoot settings, and reduced-motion behavior.
 
 Share icon examples between providers. Their property tracks use MDK's internal transition controller and shared content timing. Keep the button geometry stable when disclosure details enter and exit.
+
+Use ProductHeader for the website header. Shared header typography, dimensions, line widths and colors belong only to the DS header stylesheet. Keep local CSS limited to product content and motion integrations. Check cross-consumer parity after changing shared header integration.
