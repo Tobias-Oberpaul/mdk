@@ -20,8 +20,8 @@ await mkdir('site/examples',{recursive:true});
 await cp('dist','site/dist',{recursive:true});
 await cp('docs','site/docs',{recursive:true});
 await writeFile('site/examples/playground.css',(await readFile('examples/playground.css','utf8')).replace('@import "../node_modules/@tobiasoberpaul/design-system/styles/motion-site.css";',await readFile(require.resolve('@tobiasoberpaul/design-system/styles/motion-site.css'),'utf8')));
-for(const file of ['page-spacing.css','product-header.css','documentation-toc.css','code-preview.css','code-preview.js','motion-settings.js','provider.css'])
-  await cp(['page-spacing.css','product-header.css','documentation-toc.css','playground.css'].includes(file)?require.resolve('@tobiasoberpaul/design-system/styles/'+(file==='playground.css'?'motion-site.css':file)):`examples/${file}`,`site/examples/${file}`);
+for(const file of ['page-spacing.css','product-header.css','documentation-toc.css','website-content.css','code-preview.css','code-preview.js','motion-settings.js','provider.css'])
+  await cp(['page-spacing.css','product-header.css','documentation-toc.css','website-content.css','playground.css'].includes(file)?require.resolve('@tobiasoberpaul/design-system/styles/'+(file==='playground.css'?'motion-site.css':file)):`examples/${file}`,`site/examples/${file}`);
 for(const [view,provider] of [...Object.keys(pages).map(view=>[view]),['examples','db']]){
   const directory=join('site',pagePath(view,provider));
   await mkdir(directory,{recursive:true});
@@ -32,6 +32,7 @@ for(const provider of ['db-react','shadcn']){
   await cp(`examples/${provider}/index.html`,`site/examples/${provider}/index.html`);
   await cp(`examples/${provider}/build`,`site/examples/${provider}/build`,{recursive:true});
 }
+await cp(join(require.resolve('@tobiasoberpaul/design-system/package.json'),'../styles'),'site/examples/design-system',{recursive:true});
 await cp('examples/assets','site/examples/assets',{recursive:true});
 await writeFile('site/.nojekyll','');
 console.log('Publishable website built in site/');

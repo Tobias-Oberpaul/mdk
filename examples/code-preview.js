@@ -2,6 +2,9 @@ import * as motion from '../dist/index.js';
 
 const trigger = document.querySelector('#trigger');
 const target = document.querySelector('#target');
+// The sandbox uses shared primitive skins without changing the editable sample.
+for(const button of document.querySelectorAll('button'))button.classList.add('ds-button','ds-button--secondary','ds-button--size-default');
+target?.classList.add('ds-card','ds-preview-surface');
 let restoreTriggerFocus = true;
 
 window.transition = motion.createInteractiveMotion({

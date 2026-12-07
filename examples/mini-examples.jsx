@@ -6,7 +6,7 @@ import {createMorphTransition,createSlideTransition,createGrowTransition,bindOut
 export function Chevron(){return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>;}
 
 export function Example({name,component,state,children,className=''}){
-  return <section className={`mini-example ${className}`}><header><h3>{name}</h3><output>{state}</output></header><div className="mini-stage">{children}</div><small>{component}</small></section>;
+  return <section className={`mini-example ds-example ${className}`}><header><h3>{name}</h3><output>{state}</output></header><div className="mini-stage">{children}</div><small>{component}</small></section>;
 }
 
 export function ExamplesIntro(){
@@ -15,7 +15,7 @@ export function ExamplesIntro(){
 
 export function ExampleSection({title,description,children}){
   const id=React.useId();
-  return <section className="example-section" aria-labelledby={id}><header className="example-section-heading"><h2 id={id}>{title}</h2><p>{description}</p></header><div className="example-section-grid">{children}</div></section>;
+  return <section className="example-section" aria-labelledby={id}><header className="example-section-heading ds-section-header"><h2 id={id}>{title}</h2><p>{description}</p></header><div className="example-section-grid">{children}</div></section>;
 }
 
 export function RenameExample({Button,Input,search=false}){

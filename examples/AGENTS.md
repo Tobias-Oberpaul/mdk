@@ -21,3 +21,5 @@ Share icon examples between providers. Their property tracks use MDK's internal 
 Use ProductHeader for the website header. Shared header typography, dimensions, line widths and colors belong only to the DS header stylesheet. Keep local CSS limited to product content and motion integrations. Check cross-consumer parity after changing shared header integration.
 
 Use the shared DocumentationToc for documentation navigation. Keep section content and MDK routing local, but do not copy marker animation, tracking or rail styles. The shared data-ds-reader layout handles header/rail space and responsive reading bounds.
+
+website-content.css forwards canonical DS typography, prose, code panels, gallery chrome and control groups. Load it after local layout CSS in shell and provider frames. MDX uses the DS CodeBlock; the HTML code preview imports shared tokens and control recipes. Preserve provider-specific demonstrations, but keep their surrounding chrome shared.

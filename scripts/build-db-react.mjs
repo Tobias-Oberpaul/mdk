@@ -1,15 +1,27 @@
 import { build } from 'esbuild';
+import {dirname,resolve} from 'node:path';
 import { cp, mkdir, access, writeFile, readFile } from 'node:fs/promises';
 const theme = JSON.parse(await readFile('node_modules/@db-ux/db-theme/package.json','utf8'));
 const outlinedCopy = await readFile('node_modules/@db-ux/core-foundations/assets/icons/copy.svg','utf8');
 const collapseIcon = await readFile('node_modules/@db-ux/core-foundations/assets/icons/double_chevron_left.svg','utf8');
 const expandIcon = await readFile('node_modules/@db-ux/core-foundations/assets/icons/double_chevron_right.svg','utf8');
-// Copy official theme files unchanged; encrypted assets stay local.
+// Copy official theme files; encrypted assets stay local.
 for (const name of ['db-theme','db-theme-fonts','db-theme-icons']) {
   const destination = `examples/db-react/build/vendor/${name}/build`;
   await mkdir(destination,{recursive:true});
   await cp(`node_modules/@db-ux/${name}/build`,destination,{recursive:true,filter:path=>!path.endsWith('.enc')});
 }
+// Do not publish font-face URLs for unavailable optional licensed assets.
+// The provider keeps its declared system/standard-icon fallbacks.
+const relativeCss='examples/db-react/build/vendor/db-theme/build/styles/relative.css';
+let relative=await readFile(relativeCss,'utf8');
+for(const [block]of relative.matchAll(/@font-face\s*\{[^}]*\}/g)){
+ const urls=[...block.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(([,url])=>url);
+ let available=true;
+ for(const url of urls){try{await access(resolve(dirname(relativeCss),url));}catch{available=false;}}
+ if(!available)relative=relative.replace(block,'');
+}
+await writeFile(relativeCss,relative);
 let fontsAvailable = true;
 let iconsAvailable = true;
 try { await access('node_modules/@db-ux/db-theme-fonts/build/assets/dbneoscreensans-regular.woff2'); }

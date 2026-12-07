@@ -66,3 +66,9 @@ The website header uses the shared ProductHeader component and its canonical pro
 `examples/product-header.css` forwards the package stylesheet during local development. The public site builder copies the actual shared CSS to that published path, after product layout styles. The shadcn build also resolves the package's plain component CSS and tokens before generating application utilities; shared primitives no longer rely on a utility scan for their appearance.
 
 Documentation and AI integration pages use DocumentationToc from the design-system package. examples/documentation.jsx supplies content refs and sections, while examples/documentation-toc.css forwards the canonical reader styles. Keep Back as a real link through backLink so SPA routing and modified-click navigation remain supported. Marker animation and active tracking are not copied into this repository.
+
+Shared content styles are copied from website-content.css after layout styles in every shell and provider frame. Documentation uses ds-prose and the React CodeBlock component; galleries use shared example chrome while demonstrated provider components keep their own skin. The code preview uses shared tokens and the same control dimensions. Compare all public routes with the DS test:website command and exercise settings, provider switching and motion overlays.
+
+The DB provider build omits font-face declarations whose optional licensed files are absent, allowing its declared system and standard-icon fallbacks without broken requests. Available official assets are preserved.
+
+The code-preview helper applies shared ds-button, ds-card and ds-preview-surface classes at its integration boundary. Its local CSS owns placement and sizing only; the editable example remains focused on motion markup.
