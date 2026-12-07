@@ -57,10 +57,6 @@ Motion-specific dialog, sheet, menu and toast adapters remain in `examples/shadc
 
 The read-only MDK MCP server shares the guide, built API declarations, tokens and integration examples with compatible AI clients. The public server runs on Supabase over Streamable HTTP. For local development, run `npm run build` and use the stdio adapter. See [AI integration setup and deployment](AI_INTEGRATION.md). Portable integration rules are in `ai/INSTRUCTIONS.md`.
 
-## Local Codex analytics
-
-Run `npm run analytics` with Node.js 22.13 or newer and open the printed address. MDK uses AIP for project-local ticket and usage data. Enable Codex collection for your clone with `npm exec -- aip init --codex` and approve the hooks under **Settings → Hooks** or with `/hooks`. Import available measurements from older Codex chats with `npm exec -- aip import-history`. See the [AIP documentation](https://tobias-oberpaul.github.io/aip/docs/) for ticket recording and local recovery.
-
 The website header uses the shared ProductHeader component and its canonical product-header.css. Do not add local header height, font, navigation border or spacing overrides. The explicit DS test:header command compares actual consumer URLs at multiple widths and themes, including border pixels. MDK supplies content and its overlay mode; common geometry remains in the DS.
 
 `examples/product-header.css` forwards the package stylesheet during local development. The public site builder copies the actual shared CSS to that published path, after product layout styles. The shadcn build also resolves the package's plain component CSS and tokens before generating application utilities; shared primitives no longer rely on a utility scan for their appearance.
@@ -72,3 +68,5 @@ Shared content styles are copied from website-content.css after layout styles in
 The DB provider build omits font-face declarations whose optional licensed files are absent, allowing its declared system and standard-icon fallbacks without broken requests. Available official assets are preserved.
 
 The code-preview helper applies shared ds-button, ds-card and ds-preview-surface classes at its integration boundary. Its local CSS owns placement and sizing only; the editable example remains focused on motion markup.
+
+Agent workflow support is limited to project knowledge and handoffs. The former measurement hooks, dependency, dashboard and starter integrations have been removed; existing local measurements are retained.

@@ -1,12 +1,6 @@
-## Projektwissen und Arbeitspakete
+# Project knowledge and handoffs
+Read local AGENTS.md instructions along affected paths before making changes.
 
-- Vor Änderungen die lokalen `AGENTS.md` entlang der betroffenen Pfade lesen.
-- Bei neuen oder geänderten Ressourcen im selben Änderungsschritt die lokale `AGENTS.md` anlegen oder aktualisieren, sobald dabei dauerhaftes Wissen entsteht oder sich ändert. Halte schwer erkennbare Entscheidungen, Invarianten und Prüfschritte knapp im engsten passenden Ordner fest. Passe veraltete Einträge an oder entferne sie. Jede Regel hat eine Quelle.
-- Bei unklarer Zuständigkeit die `INHALT.md` im Projektroot oder im betroffenen Bereich lesen. Bei neuen, verschobenen oder entfernten Bereichen und Einstiegspunkten die nächstgelegene passende `INHALT.md` im selben Änderungsschritt pflegen. Fehlt die Karte, lege sie an. Pro Eintrag genügen Zuständigkeit und Einstiegspfad.
-- Neue Umsetzungspakete vor der Bearbeitung in einer Zeile relativ schätzen. Verwende 1 (lokal und klar), 2 (begrenzte Untersuchung), 3 (bereichsübergreifend), 5 (grundlegende Änderung), 8 (mehrere gekoppelte Änderungen), 13 (größerer Umbau mit offenen Abhängigkeiten) oder 20 (sehr großer oder unsicherer Umbau). Umfang, Unsicherheit und Prüfaufwand berücksichtigen. Die Startschätzung bleibt erhalten.
-- Wenn `.codex/context-packages.json` vorhanden ist, für jedes neue Umsetzungspaket einen Datensatz mit selbst abgeleitetem Titel (`name`), Startschätzung (`points`), Strategie und Startzeit anlegen. Jeden zugehörigen Durchlauf genau einmal in `subtasks` erfassen, mit kurzem `name`, `kind` (`implementation`, `feedback` oder `handoff`), `sessionId`, `turnId` und gemessenen `workSeconds`. Das Dashboard summiert die Teilaufgaben und verknüpft die Token-Zähler aus dem Hook.
-- Write new ticket, subtask, and epic names in English.
-- Scope each ticket to one outcome. Use the existing ticket for feedback, corrections, or handoffs needed to meet its original requirements. Keep its title and initial estimate. Set `completedAt` to `null` while work is open and record the completion timestamp when it is done. Record explicit acceptance separately in `acceptedAt`.
-- Open a new ticket with its own estimate for an independently verifiable improvement, new requirement, or changed outcome, even within the same feature. Reuse the epic to group related tickets.
-- Assign every ticket to an epic in `epic`. Reuse an existing epic when it fits or create a concise English epic name for the broader area of work.
-- Für ein eigenständiges neues Paket einen frischen Chat vorsehen. Bei langen Paketen am nächsten geprüften Zwischenstand einen Wechsel vorschlagen, sobald eine kurze Übergabe reicht. Für eine angeforderte Übergabe `$resume-work` verwenden.
+- Keep durable decisions, invariants and useful verification steps in the closest relevant project documentation. Update existing explanations when their meaning changes.
+- Use INHALT.md to find ownership when needed, and keep its entry points current when resources move.
+- For a requested handoff, use the resume-work skill and identify the checkout, verified state and next action.

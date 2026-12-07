@@ -1,6 +1,6 @@
 # Motion steering
 
-Use English by default for product UI, documentation, and new analytics ticket, subtask, and epic names.
+Use English by default for product UI and documentation.
 
 Every visible part of an entering or exiting view must participate in its transition. Include headings, labels, icons, controls, dividers, and content rows when defining reveal and outgoing targets. Keep related elements such as a title and its back button in the same motion group.
 
@@ -18,13 +18,6 @@ Preserve the motion behavior's existing recipe, progression settings, and reduce
 
 - Vor Änderungen die lokalen `AGENTS.md` entlang der betroffenen Pfade lesen. Dauerhafte Entscheidungen, Invarianten und Prüfschritte im selben Arbeitsschritt im engsten passenden Ordner festhalten.
 - Bei unklarer Zuständigkeit `INHALT.md` lesen. Neue, verschobene oder entfernte Einstiegspunkte in der passenden Karte mitpflegen.
-- Umsetzungspakete vor Beginn in einer Zeile relativ schätzen. Nutze 1 (lokal und klar), 2 (begrenzte Untersuchung), 3 (bereichsübergreifend), 5 (grundlegend), 8 (mehrere gekoppelte Änderungen), 13 (großer Umbau) oder 20 (sehr großer oder unsicherer Umbau). Umfang, Unsicherheit und Prüfaufwand berücksichtigen. Die Startschätzung bleibt erhalten.
-- Use [AI Performance (`@tobiasoberpaul/aip`)](https://www.npmjs.com/package/@tobiasoberpaul/aip) for project telemetry. Use `npm exec -- aip record` for ticket records and `npm run analytics` for the dashboard. AIP needs Node.js 22.13 or newer on the hook's PATH. Enable collection per clone with `npm exec -- aip init --codex` and approve the hooks in Codex. Keep the SQLite database, sidecar files, and original telemetry backups local.
-- Record each change in the local AIP database of the repository that is changed, regardless of where the chat started. When work changes multiple repositories, record each repository's part in its own ticket.
-- For each implementation package, record its title (`name`), initial estimate (`points`), strategy, and start time. Record each related turn exactly once in `subtasks` with a short `name`, `kind` (`implementation`, `feedback`, or `handoff`), `sessionId`, `turnId`, and measured `workSeconds`.
-- Scope each ticket to one outcome. Use the existing ticket for feedback, corrections, or handoffs needed to meet its original requirements. Keep its title and initial estimate. Set `completedAt` to `null` while work is open and record the completion timestamp when it is done. Record explicit acceptance separately in `acceptedAt`.
-- Open a new ticket with its own estimate for an independently verifiable improvement, new requirement, or changed outcome, even within the same feature. Reuse the epic to group related tickets.
-- Assign every ticket to an epic in `epic`. Reuse an existing epic when it fits or create a concise English epic name for the broader area of work.
 - Eigenständige Pakete in einem frischen Chat bearbeiten. Bei längeren Paketen am geprüften Zwischenstand früh einen Wechsel vorschlagen, sobald eine kurze Übergabe reicht. Für eine angeforderte Übergabe `$resume-work` verwenden.
 - Before handing off to a new chat, commit the latest project work and push the branch. Verify that the remote branch contains the handoff commit, and include the branch and commit SHA in the handoff. If the push fails, report the blocker before switching chats.
 
