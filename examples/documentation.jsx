@@ -1,3 +1,4 @@
+import {useMdkReveal} from '@tobiasoberpaul/design-system/site-motion';
 import {CodeBlock} from '@tobiasoberpaul/design-system/code-block';
 import {Card} from '@tobiasoberpaul/design-system/ui/card';
 import {Button} from '@tobiasoberpaul/design-system/ui/button';
@@ -9,6 +10,7 @@ const documentationSections=['Getting started','Behaviors','HTML attributes','In
 const slug=text=>text.toLowerCase().replaceAll(' ','-');
 export function Documentation({ai=false,linkTo,header}){
  const root=useRef(null),article=useRef(null),back=useRef(null);
+ useMdkReveal(root,{key:ai,selector:':scope > article'});
  const sections=useMemo(()=>(ai?['Overview','Setup','Capabilities','Without MCP']:documentationSections).map(title=>({title,id:slug(title)})),[ai]);
  return <div className="documentation" data-ds-reader="" ref={root}>
   <DocumentationToc sections={sections} root={root} article={article} header={header} backRef={back} backLink={ai?linkTo('docs'):undefined} backLabel="Back to documentation"/>

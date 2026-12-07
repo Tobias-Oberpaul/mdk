@@ -25,3 +25,5 @@ Use the shared DocumentationToc for documentation navigation. Keep section conte
 website-content.css forwards canonical DS typography, prose, code panels, gallery chrome and control groups. Load it after local layout CSS in shell and provider frames. MDX uses the DS CodeBlock; the HTML code preview imports shared tokens and control recipes. Preserve provider-specific demonstrations, but keep their surrounding chrome shared.
 
 ProductHeader owns the shared theme switch. Initialize the site configuration from preferredTheme and pass its theme/onThemeChange props so provider frames and the code preview follow the saved or system theme. Keep theme-init.js before styles in the document head.
+
+ProductHeader owns the reduced-motion control as well. Initialize effective reduction through preferredReducedMotion and report header changes to the existing settings/controller bridge. Home and reader entries use the shared MDK content reveal. Do not add a second local OS/storage preference implementation.

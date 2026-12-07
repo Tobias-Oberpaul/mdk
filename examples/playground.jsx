@@ -1,7 +1,9 @@
+import {useMdkReveal} from '@tobiasoberpaul/design-system/site-motion';
 import {ProductHeader} from '@tobiasoberpaul/design-system/product-header';
 import {createGrowTransition,createSlideTransition,bindScrollMotion} from '../dist/index.js';
+import {preferredReducedMotion} from '@tobiasoberpaul/design-system/motion';
 import {preferredTheme} from '@tobiasoberpaul/design-system/theme';
-import {Accessibility,PanelRight,X} from 'lucide-react';
+import {PanelRight,X} from 'lucide-react';
 import {playgroundDefaults as defaults,motionSettingsTokens} from './motion-settings.js';
 import {CodePlayground} from './code-playground.jsx';
 import {Documentation} from './documentation.jsx';
@@ -32,6 +34,7 @@ function Panel({title,children,className=''}){
 function Playground(){
  const [siteRoot]=useState(()=>new URL(document.querySelector('meta[name="mdk-root"]')?.content??'../',location.href));
  const [{view,provider},setRoute]=useState(()=>readRoute(new URL(location.href),siteRoot));
+ const entry=useRef(null);useMdkReveal(entry,{key:view,selector:view==='examples'?':scope > .examples-canvas':view==='code'?':scope > .code-playground':':scope > .no-entry'});
  const hrefFor=(next,nextProvider=provider)=>new URL(pagePath(next,nextProvider),siteRoot).href;
  function changeView(next,nextProvider=provider){
   const href=hrefFor(next,nextProvider);
@@ -51,24 +54,19 @@ function Playground(){
   return()=>window.removeEventListener('popstate',update);
  },[siteRoot]);
  useEffect(()=>{document.title=pageTitle(view);},[view]);
- const [config,setConfig]=useState(()=>({...defaults,theme:preferredTheme()}));
+ const [config,setConfig]=useState(()=>({...defaults,theme:preferredTheme(),reduced:preferredReducedMotion()}));
  const [selected,setSelected]=useState('morph'),[value,setValue]=useState(0),[status,setStatus]=useState('Loading components…');
- const [systemReduced,setSystemReduced]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches);
- const canvas=useRef(null),controller=useRef(null),configRef=useRef(config),systemRef=useRef(systemReduced),settingsRef=useRef({...config,reduced:config.reduced||systemReduced}),selectedRef=useRef(selected),valueRef=useRef(value);
+ const canvas=useRef(null),controller=useRef(null),configRef=useRef(config),settingsRef=useRef({...config}),selectedRef=useRef(selected),valueRef=useRef(value);
  const changeFrame=next=>{valueRef.current=next;setValue(next);};
  useLayoutEffect(()=>{
   controller.current=createPlaygroundController(canvas.current,{siteRoot,settings:()=>settingsRef.current,animation:()=>selectedRef.current,progress:()=>valueRef.current,onProgress:changeFrame,onStatus:setStatus});
   return()=>controller.current.destroy();
  },[]);
  useLayoutEffect(()=>{controller.current.switchProvider(provider);},[provider]);
- useLayoutEffect(()=>{for(const [name,value] of Object.entries(motionSettingsTokens({...config,reduced:config.reduced||systemReduced})))document.documentElement.style.setProperty(name,value);},[config,systemReduced]);
- useEffect(()=>{
-  const media=matchMedia('(prefers-reduced-motion: reduce)');
-  const change=()=>{systemRef.current=media.matches;setSystemReduced(media.matches);settingsRef.current={...configRef.current,reduced:configRef.current.reduced||media.matches};void controller.current.settingsCommitted();};
-  media.addEventListener('change',change);return()=>media.removeEventListener('change',change);
- },[]);
+ useLayoutEffect(()=>{for(const [name,value] of Object.entries(motionSettingsTokens(config)))document.documentElement.style.setProperty(name,value);},[config]);
+
  function update(key,next,commit=false){
-  const updated={...configRef.current,[key]:next};configRef.current=updated;settingsRef.current={...updated,reduced:updated.reduced||systemRef.current};setConfig(updated);controller.current.apply();if(commit)void controller.current.settingsCommitted();
+  const updated={...configRef.current,[key]:next};configRef.current=updated;settingsRef.current={...updated};setConfig(updated);controller.current.apply();if(commit)void controller.current.settingsCommitted();
  }
  const headerRef=useRef(null);
  const [codeHeaderActions,setCodeHeaderActions]=useState(null);
@@ -78,7 +76,7 @@ function Playground(){
   const abort=new AbortController(),scrollCleanups=[];let previousScroll=0;
   const navigation=headerRef.current.querySelector(".shell-view-group");
   const navigationMotion=createSlideTransition({content:navigation,side:"top",initiallyOpen:true});
-  const connect=(root,enabled=()=>true)=>{const transition={state:'closed',isOpen:false,open(){this.seek(1);},close(){this.seek(0);},toggle(){},destroy(){},seek(progress){if(enabled())headerRef.current.style.setProperty('--header-scroll-progress',String(config.reduced||systemReduced?(progress>0?1:0):progress));}};scrollCleanups.push(bindScrollMotion({root,transition,start:0,end:160,mode:'scrub'}));};
+  const connect=(root,enabled=()=>true)=>{const transition={state:'closed',isOpen:false,open(){this.seek(1);},close(){this.seek(0);},toggle(){},destroy(){},seek(progress){if(enabled())headerRef.current.style.setProperty('--header-scroll-progress',String(config.reduced?(progress>0?1:0):progress));}};scrollCleanups.push(bindScrollMotion({root,transition,start:0,end:160,mode:'scrub'}));};
   const scroller=(view==='docs'||view==='ai')?document.querySelector('.documentation'):view==='code'?document.querySelector('.code-editor'):null;
   const update=()=>{
    const activeFrame=document.getElementById('component-canvas');
@@ -112,7 +110,7 @@ function Playground(){
   const observer=new MutationObserver(attach);if(canvas.current)observer.observe(canvas.current,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','id']});
   if(scroller)connect(scroller);else if(view!=='examples')headerRef.current.style.setProperty('--header-scroll-progress','0');
   attach();update();return()=>{abort.abort();observer.disconnect();navigationMotion.destroy();scrollCleanups.forEach(cleanup=>cleanup());};
- },[view,provider,config.reduced,systemReduced]);
+ },[view,provider,config.reduced]);
  const [settingsVisible,setSettingsVisible]=useState(false);
  const settingsElement=useRef(null),settingsMotion=useRef(null),settingsTrigger=useRef(null);
  useLayoutEffect(()=>{
@@ -128,13 +126,13 @@ function Playground(){
   return()=>transition.destroy();
  },[]);
  useLayoutEffect(()=>{if(settingsVisible)settingsMotion.current?.open();else settingsMotion.current?.close();},[settingsVisible]);
- const reduced=config.reduced||systemReduced;
- return <><ProductHeader theme={config.theme} onThemeChange={next=>update("theme",next,true)} headerRef={headerRef} overlay data-floating={headerFloating} className="shell-header" navigationLabel="Playground view" brand={<a className="shell-home" aria-label={productName} {...linkTo('home')}><span className="shell-home-full">{productName}</span><span className="shell-home-short">{productShortName}</span></a>} navigation={<>{[['docs','Documentation'],['examples','Examples'],['code','Code playground']].map(([key,label])=><Button key={key} asChild variant={(view===key||(key==='docs'&&view==='ai'))?'secondary':'ghost'}><a aria-current={view===key?'page':undefined} {...linkTo(key)}>{label}</a></Button>)}</>} actions={<><div className="shell-code-actions" ref={setCodeHeaderActions}/><div className="shell-icon-actions"><HeaderHint text={systemReduced?'Reduced motion is enabled by your system':reduced?'Disable reduced motion':'Enable reduced motion'}><Button type="button" variant={reduced?'secondary':'ghost'} size="icon" aria-label="Reduced motion" aria-pressed={reduced} aria-disabled={systemReduced} onClick={()=>{if(!systemReduced)update('reduced',!config.reduced,true);}}><Accessibility aria-hidden="true"/></Button></HeaderHint><HeaderHint text={settingsVisible?"Hide settings":"Show settings"}><Button ref={settingsTrigger} type="button" variant="ghost" size="icon" aria-label="Motion settings" aria-controls="motion-settings" aria-expanded={settingsVisible} onClick={()=>setSettingsVisible(value=>!value)}><PanelRight aria-hidden="true"/></Button></HeaderHint></div></>}/>
+ const reduced=config.reduced;
+ return <><ProductHeader reducedMotion={config.reduced} onReducedMotionChange={next=>update("reduced",next,true)} theme={config.theme} onThemeChange={next=>update("theme",next,true)} headerRef={headerRef} overlay data-floating={headerFloating} className="shell-header" navigationLabel="Playground view" brand={<a className="shell-home" aria-label={productName} {...linkTo('home')}><span className="shell-home-full">{productName}</span><span className="shell-home-short">{productShortName}</span></a>} navigation={<>{[['docs','Documentation'],['examples','Examples'],['code','Code playground']].map(([key,label])=><Button key={key} asChild variant={(view===key||(key==='docs'&&view==='ai'))?'secondary':'ghost'}><a aria-current={view===key?'page':undefined} {...linkTo(key)}>{label}</a></Button>)}</>} actions={<><div className="shell-code-actions" ref={setCodeHeaderActions}/><div className="shell-icon-actions"><HeaderHint text={settingsVisible?"Hide settings":"Show settings"}><Button ref={settingsTrigger} type="button" variant="ghost" size="icon" aria-label="Motion settings" aria-controls="motion-settings" aria-expanded={settingsVisible} onClick={()=>setSettingsVisible(value=>!value)}><PanelRight aria-hidden="true"/></Button></HeaderHint></div></>}/>
   <div className="shell-layout" data-settings-visible={settingsVisible}><aside ref={settingsElement} id="motion-settings" hidden className="controls border-l bg-muted/10" aria-label="Motion settings"><Button type="button" variant="ghost" size="icon" className="self-end shrink-0" aria-label="Close motion settings" onClick={()=>{setSettingsVisible(false);settingsTrigger.current?.focus();}}><X aria-hidden="true"/></Button><Panel title="Timing"><Range id="duration" label="Duration" value={config.duration} onChange={next=>update('duration',next)} onCommit={()=>controller.current.settingsCommitted()}/></Panel>
    <Panel title="Content"><Choice id="content-entry" label="Screen entry" value={config.contentEntry} options={[["once","Once"],["repeat","Every time"]]} onChange={next=>update("contentEntry",next,true)}/><div className="flex items-center gap-2"><Switch id="progressive" checked={config.progressive} onCheckedChange={next=>update('progressive',next,true)}/><Label htmlFor="progressive" className="text-xs">Progressive content animation</Label></div><Range id="progressionGap" label="Progression gap" value={config.progressionGap} min={0} max={150} step={2} disabled={!config.progressive} onChange={next=>update('progressionGap',next)} onCommit={()=>controller.current.settingsCommitted()}/><p className="text-[11px] leading-relaxed text-muted-foreground">Time between content starts. Component sequences stay within their duration.</p></Panel>
    <Panel title="Overshoot"><div className="flex items-center gap-2"><Switch id="overshoot" checked={config.overshoot} onCheckedChange={next=>update('overshoot',next,true)}/><Label htmlFor="overshoot" className="text-xs">Overshoot</Label></div><Range id="overshootMinimum" disabled={!config.overshoot} label="Proportional · Min" value={config.overshootMinimum} min={0} max={30} step={1} unit="%" onChange={next=>update('overshootMinimum',next)} onCommit={()=>controller.current.settingsCommitted()}/><Range id="overshootMax" disabled={!config.overshoot} label="Maximum" value={config.overshootMax} min={0} max={2} step={0.125} unit=" rem" onChange={next=>update('overshootMax',next)} onCommit={()=>controller.current.settingsCommitted()}/><p className="text-[11px] leading-relaxed text-muted-foreground">Percentage of the shorter side, capped by the rem maximum. Direction follows the anchor or travel.</p></Panel>
    {view==='examples'&&<Panel title="Frame preview" className="preview"><Choice id="animation" label="Animation" value={selected} options={choices} onChange={next=>{selectedRef.current=next;setSelected(next);controller.current.selectAnimation();}}/><Range id="frame" label="Frame" value={value} min={0} max={100} step={0.1} unit="%" disabled={reduced} onChange={next=>{changeFrame(next);controller.current.scrub();}}/><p id="preview-status" role="status" className="text-[11px] leading-relaxed text-muted-foreground">{status}</p></Panel>}
-  </aside><main className="canvas">{view==='home'&&<Home linkTo={linkTo} reduced={reduced}/>}{(view==='docs'||view==='ai')&&<Documentation key={view} ai={view==='ai'} linkTo={linkTo} header={headerRef}/>}<div className="examples-canvas" hidden={view!=='examples'}><div className="examples-floating-actions">{view==='examples'&&<fieldset className="component-radio-group"><legend className="sr-only">Components</legend><div className="component-radio-options ds-segmented-control">{[["shadcn","shadcn"],["db","DB React"]].map(([value,label])=><label key={value} className="component-radio-option"><input type="radio" name="components" value={value} checked={provider===value} onChange={()=>changeView('examples',value)}/><span>{label}</span></label>)}</div></fieldset>}</div><div ref={canvas} className="provider-canvases"/></div>{view==='code'&&<CodePlayground siteRoot={siteRoot} headerActions={codeHeaderActions} settings={{...config,reduced}}/>}</main></div></>;
+  </aside><main ref={entry} className="canvas">{view==='home'&&<Home linkTo={linkTo} reduced={reduced}/>}{(view==='docs'||view==='ai')&&<Documentation key={view} ai={view==='ai'} linkTo={linkTo} header={headerRef}/>}<div className="examples-canvas" hidden={view!=='examples'}><div className="examples-floating-actions">{view==='examples'&&<fieldset className="component-radio-group"><legend className="sr-only">Components</legend><div className="component-radio-options ds-segmented-control">{[["shadcn","shadcn"],["db","DB React"]].map(([value,label])=><label key={value} className="component-radio-option"><input type="radio" name="components" value={value} checked={provider===value} onChange={()=>changeView('examples',value)}/><span>{label}</span></label>)}</div></fieldset>}</div><div ref={canvas} className="provider-canvases"/></div>{view==='code'&&<CodePlayground siteRoot={siteRoot} headerActions={codeHeaderActions} settings={{...config,reduced}}/>}</main></div></>;
 }
 createRoot(document.getElementById('root')).render(<Playground/>);
 
